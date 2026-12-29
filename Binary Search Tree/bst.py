@@ -8,7 +8,7 @@ class Node:
 class BinarySearchTree:
     def __init__(self):
         self.head = None
-        self.last = 0
+        self.visited = 0
 
     def insert(self, value):
         node = Node(value)
@@ -30,12 +30,17 @@ class BinarySearchTree:
                         return
                     else:
                         new = new.left
+                else:
+                    return  # every value is in the tree only once
 
     def fromArray(self, array):
         for value in array:
            self.insert(value)
 
     def search(self, value):
+        if self.head is None:
+            self.visited = 0
+            return False
         self.visited = 1
         new = self.head
         while ((new.left is not None) and (value < new.value)) or ((new.right is not None) and (value > new.value)):
@@ -45,13 +50,13 @@ class BinarySearchTree:
             else:
                 new = new.left
 
-        if new.value is not value:
-            return False
-        else:
-            return True
+        return new.value == value
 
 
     def min(self):
+        if self.head is None:
+            self.visited = 0
+            return None
         self.visited = 1
         new = self.head
         while new.left is not None:
@@ -61,6 +66,9 @@ class BinarySearchTree:
         return new.value
 
     def max(self):
+        if self.head is None:
+            self.visited = 0
+            return None
         self.visited = 1
         new = self.head
         while new.right is not None:

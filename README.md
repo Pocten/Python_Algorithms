@@ -1,2 +1,11 @@
 # Python_Algorithms
-This repository contains implementations of some algorithms that needed to be written as part of the ZAL (basics of algorithmization or zaklady algoritmizace) subject 
+
+Algorithms from the programming course: binary search tree, sorting, Dijkstra's shortest paths, permutations and
+a car showroom on a doubly linked list. Every folder has the task (`Description.txt`, in Czech) and the solution.
+
+Python 3, no libraries needed to use them.
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```

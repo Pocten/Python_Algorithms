@@ -25,43 +25,34 @@ class Dijkstra:
         self.visitedVertexes = []
         self.start = False
 
-    def getMinimum(self, array):
-        minimum = Vertex('a', 'tmp')
-        minimum.minDistance = float('inf')
-        for item in self.vertexes:
-            if (item.minDistance <= minimum.minDistance) and (item.id not in array):
-                minimum = item
-        return minimum
+    def getMinimum(self, visited):
+        candidates = [item for item in self.vertexes if item.id not in visited]
+        return min(candidates, key=lambda item: item.minDistance)
 
     def computePath(self, sourceId):
+        self.resetDijkstra()  # nothing may stay from an earlier start
         self.start = sourceId
-        visit = []
-        visited = []
-        for item in self.vertexes:
-            if item.id == sourceId:
-                item.minDistance = 0
-                item.previousVertex = sourceId
-            visit.append(item.id)
+        self.getVertex(sourceId).minDistance = 0
+        visited = set()
 
-        while len(visited) != len(visit):
+        while len(visited) != len(self.vertexes):
             start = self.getMinimum(visited)
 
             for edge in start.edges:
                 end = self.getVertex(edge.target)
                 way = start.minDistance + edge.weight
-                if end.minDistance >= way:
-                    end.previousVertex = start.id
+                if way < end.minDistance:
+                    end.previousVertex = start
                     end.minDistance = way
-            visited.append(start.id)
+            visited.add(start.id)
 
     def getShortestPathTo(self, targetId):
-        way = []
         tmp = self.getVertex(targetId)
-        way.insert(0, tmp)
-        while tmp.previousVertex != tmp.id:
-            tmp = self.getVertex(tmp.previousVertex)
-            if tmp is None:
-                break
+        if tmp is None or tmp.minDistance == float('inf'):
+            return []  # there is no way there
+        way = [tmp]
+        while tmp.previousVertex is not None:
+            tmp = tmp.previousVertex
             way.insert(0, tmp)
         return way
 
@@ -77,9 +68,7 @@ class Dijkstra:
         self.vertexes = vertexes
         self.edgesToVertexes = edgesToVertexes
         for vert1 in vertexes:
-            for edge1 in edgesToVertexes:
-                if vert1.id == edge1.source:
-                    vert1.edges.append(edge1)
+            vert1.edges = [edge for edge in edgesToVertexes if edge.source == vert1.id]
 
     def resetDijkstra(self):
         self.count = 0
