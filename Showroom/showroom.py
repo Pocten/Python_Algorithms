@@ -11,6 +11,12 @@ class LinkedList:
 
 
     def put_in_list(self, newData):
+        node = self.head
+        while node is not None:
+            if node.data.identification == newData.identification:
+                return  # one identification can be in the database only once
+            node = node.nextNode
+
         newNode = Node(None, None, newData)
         if self.head is None:
             self.head = newNode
@@ -62,6 +68,7 @@ db = LinkedList()
 
 
 def init(cars):
+    clean()
     for car in cars:
         db.put_in_list(car)
 
